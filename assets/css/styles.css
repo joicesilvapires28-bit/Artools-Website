@@ -344,3 +344,76 @@ body {
         animation: none !important;
     }
 }
+
+/* ==========================================================================
+   MOBILE ONLY (<= 767px) — Seção Engenharia Molecular (#tech-specs)
+   Desktop (>= 768px) permanece inalterado.
+   ========================================================================== */
+@media (max-width: 767px) {
+    #tech-specs {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: auto;
+        background-color: #EAEAE5;
+    }
+
+    /* Bloco superior com a foto da caneta (~metade da altura da tela, sem texto por cima) */
+    #tech-specs > div:first-child {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 50vh;
+        height: 50svh;
+        background-color: #EAEAE5;
+    }
+
+    #tech-editorial-img {
+        top: -2%;
+        width: 100%;
+        height: 104%;
+        object-fit: cover;
+        object-position: 12% center;
+    }
+
+    /* Remove o gradiente/scrim sobre a foto no celular */
+    #tech-specs > div:first-child > div {
+        display: none;
+    }
+
+    /* Container dos textos abaixo da foto, em fundo claro */
+    #tech-specs > div:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 2.25rem 1.5rem 3.5rem;
+        background-color: #EAEAE5;
+    }
+
+    /* Remove o espaçador vazio usado no desktop para reservar espaço à esquerda */
+    #tech-specs > div:last-child > div:first-child {
+        display: none;
+    }
+
+    /* Eyebrow "Engenharia / No. 01" mais escuro e destacado */
+    #tech-editorial-content > div:first-child > span:first-child {
+        background-color: #1C1917;
+    }
+
+    #tech-editorial-content > div:first-child > span:last-child {
+        color: #1C1917;
+        font-weight: 500;
+    }
+
+    /* "Molecular." escuro (#1C1917) e em negrito, igual a "Engenharia" */
+    #tech-editorial-content h2 span {
+        color: #1C1917;
+        font-weight: 600;
+    }
+
+    /* Descrição mais escura e destacada */
+    #tech-editorial-content > p {
+        color: #292524;
+        font-weight: 400;
+    }
+}

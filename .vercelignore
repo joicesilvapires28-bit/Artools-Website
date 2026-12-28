@@ -1,0 +1,5 @@
+_reference/
+.git/
+.DS_Store
+Thumbs.db
+README.md

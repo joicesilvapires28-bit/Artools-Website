@@ -1,0 +1,346 @@
+/* ==========================================================================
+   ARTOOLS.PRO — Aura Design System Stylesheet
+   ========================================================================== */
+
+:root {
+    --surface-main: #EAEAE5;
+    --surface-pure: #FFFFFF;
+    --surface-soft: #E7E5E4;
+    --border-stone: #D6D3D1;
+    --text-heavy: #1C1917;
+    --text-neutral: #78716C;
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* BASE STYLES */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--surface-main);
+    color: var(--text-heavy);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* TEXT OUTLINE */
+.text-outline {
+    -webkit-text-stroke: 1px var(--text-heavy);
+    color: transparent;
+    transition: all 0.5s ease;
+}
+
+/* BEAM BUTTON ANIMATION */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.btn-beam {
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.btn-beam::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: conic-gradient(from 90deg at 50% 50%, #E2E8F0 0%, #000000 50%, #E2E8F0 100%);
+    animation: spin 4s linear infinite;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn-beam:hover::before {
+    opacity: 1;
+}
+
+.btn-beam-content {
+    background-color: var(--text-heavy);
+    color: var(--surface-pure);
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* NOISE OVERLAY */
+.noise-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* CUSTOM SCROLLBAR */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-stone);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a29e;
+}
+
+/* REVEAL ANIMATIONS */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(15px);
+    will-change: transform, opacity, filter;
+    transition: all 1.2s var(--ease-expo);
+}
+
+.reveal-up.active {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.reveal-zoom {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(10px);
+    transition: all 1s var(--ease-expo);
+}
+
+.reveal-zoom.active {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+}
+
+/* Wrapper dedicado para saída no scroll da Hero sem conflito com transition CSS */
+.hero-exit-wrap {
+    will-change: transform, opacity, filter;
+}
+
+/* SCRUBBER HEIGHT */
+.hero-scrub-container {
+    height: 300vh;
+}
+
+/* FLOATING & SCROLL LINE ANIMATIONS */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+.animate-scroll-line {
+    animation: scroll-line 1.5s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+
+/* TECH PILL TRANSITION (BLUR-IN / OUT) */
+.tech-copy-stage {
+    transition:
+        opacity 0.35s var(--ease-expo),
+        transform 0.35s var(--ease-expo),
+        filter 0.35s var(--ease-expo);
+    will-change: opacity, transform, filter;
+}
+
+.tech-copy-stage.is-swapping {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(8px);
+}
+
+.tech-pill {
+    transition: all 0.4s var(--ease-expo);
+}
+
+.tech-pill.is-active {
+    background-color: var(--text-heavy);
+    color: var(--surface-pure);
+    border-color: var(--text-heavy);
+    box-shadow: 0 12px 26px -8px rgba(28, 25, 23, 0.32);
+}
+
+.delay-400 {
+    transition-delay: 0.4s;
+}
+
+.delay-600 {
+    transition-delay: 0.6s;
+}
+
+/* ARCHITECTURAL TEXTURES & LIGHTING */
+.bg-grid {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, rgba(28, 25, 23, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 25, 23, 0.045) 1px, transparent 1px);
+}
+
+.bg-dots-pattern {
+    background-size: 22px 22px;
+    background-image: radial-gradient(rgba(28, 25, 23, 0.11) 1px, transparent 1px);
+}
+
+.bg-dots-dark {
+    background-size: 24px 24px;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+}
+
+/* INTERACTIVE FLASHLIGHT CARD SPOTLIGHT */
+.flashlight-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.flashlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(234, 234, 229, 0.92),
+            rgba(255, 255, 255, 0.35) 35%,
+            transparent 65%);
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-expo);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.flashlight-card:hover::before {
+    opacity: 1;
+}
+
+.flashlight-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* INFINITE MARQUEE DIVIDER */
+@keyframes marquee {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 34s linear infinite;
+    will-change: transform;
+}
+
+.animate-marquee:hover {
+    animation-play-state: paused;
+}
+
+/* TOP SCROLL PROGRESS HAIRLINE */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--text-neutral), var(--text-heavy));
+    z-index: 70;
+    pointer-events: none;
+    transition: width 0.08s linear;
+}
+
+/* 3D SHOWCASE CARD DEPTH */
+.showcase-tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.55s var(--ease-expo);
+}
+
+/* GLASSMORPHIC MODALS & MOBILE MENU */
+.modal-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-backdrop .modal-panel {
+    transform: translateY(18px) scale(0.98);
+    filter: blur(8px);
+    transition: all 0.45s var(--ease-expo);
+}
+
+.modal-backdrop.is-open .modal-panel {
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+}
+
+.mobile-drawer {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.35s var(--ease-expo);
+}
+
+.mobile-drawer.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-up,
+    .reveal-zoom {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+    }
+
+    .animate-marquee,
+    .animate-float,
+    .animate-scroll-line {
+        animation: none !important;
+    }
+}
